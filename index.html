@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>English Quest — learn English one realm at a time</title>
+  <meta name="description" content="A short adventure game for practising English vocabulary, grammar, spelling and listening." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-action="home" aria-label="English Quest home">
+      <span class="brand-mark" aria-hidden="true">✦</span> English Quest
+    </a>
+    <div class="stats" aria-live="polite">
+      <span class="stat" title="Experience points"><b id="xp">0</b> XP</span>
+      <span class="stat" title="Stars earned"><b id="stars">0</b>/15 ★</span>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Map screen -->
+    <section id="screen-map" class="screen active" aria-labelledby="map-title">
+      <div class="intro">
+        <p class="eyebrow">A five-realm adventure</p>
+        <h1 id="map-title">Restore the lost words of Lexicon.</h1>
+        <p class="lede">Each realm guards a different English skill. Clear a realm to unlock the next one. Three hearts per realm — choose carefully.</p>
+      </div>
+      <ol class="realms" id="realms"></ol>
+      <button class="link-btn" data-action="reset">Reset progress</button>
+    </section>
+
+    <!-- Play screen -->
+    <section id="screen-play" class="screen" aria-labelledby="q-prompt">
+      <div class="play-head">
+        <button class="ghost" data-action="home" aria-label="Back to map">← Map</button>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress"><span id="progress-bar"></span></div>
+        <div class="hearts" id="hearts" aria-label="Hearts remaining"></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow" id="q-kind"></p>
+        <h2 id="q-prompt"></h2>
+        <div id="q-body"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="actions">
+          <button class="primary" id="btn-next" hidden>Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result screen -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title">
+      <div class="card result">
+        <div class="result-stars" id="result-stars" aria-hidden="true"></div>
+        <h2 id="result-title"></h2>
+        <p id="result-text"></p>
+        <div class="actions center">
+          <button class="ghost" data-action="retry">Try again</button>
+          <button class="primary" data-action="home">Back to map</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Progress is saved in this browser.</footer>
+  <script src="/game.js" defer></script>
+</body>
+</html>
